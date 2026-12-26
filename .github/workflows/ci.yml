@@ -25,7 +25,12 @@ jobs:
         run: npm ci
 
       - name: Run Tests
-        run: npm test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts, .ci-tmp | Out-Null
+          $env:TMP = Join-Path $PWD '.ci-tmp'
+          $env:TEMP = Join-Path $PWD '.ci-tmp'
+          npm test
 
       - name: Build
         run: npm run build
