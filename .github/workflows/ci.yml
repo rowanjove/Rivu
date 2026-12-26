@@ -9,8 +9,8 @@ on:
 
 jobs:
   check:
-    name: Test & Build (Node 24)
-    runs-on: ubuntu-latest
+    name: Test & Build (Node 24, Windows)
+    runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
