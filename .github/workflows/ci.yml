@@ -27,9 +27,10 @@ jobs:
       - name: Run Tests
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path artifacts, .ci-tmp | Out-Null
-          $env:TMP = Join-Path $PWD '.ci-tmp'
-          $env:TEMP = Join-Path $PWD '.ci-tmp'
+          $ciTmp = Join-Path $env:RUNNER_TEMP 'rivu-ci-tmp'
+          New-Item -ItemType Directory -Force -Path artifacts, bench-data, $ciTmp | Out-Null
+          $env:TMP = $ciTmp
+          $env:TEMP = $ciTmp
           npm test
 
       - name: Build
